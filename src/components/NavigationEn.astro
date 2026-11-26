@@ -17,12 +17,78 @@ import logo2 from '../assets/image/logoDesktop.webp';
       <ul class="navlinks"> 
         <li><a class="navdesk" href="/"><img src={logo2.src} alt="loguito"></a></li>
         <li><a href="/en/" data-astro-prefetch rel="noreferrer">home</a></li>
-        <li><a href="/en/career/" data-astro-prefetch rel="noreferrer">Career</a></li>
-        <li><a href="/en/trailerTips/" rel="noreferrer">tips</a></li>
+        <li><a href="/en/career/" data-astro-prefetch rel="noreferrer">opportunities</a></li>
+        <li><a href="/en/trailerTips/" data-astro-prefetch rel="noreferrer">tips</a></li>
         <li><a href="/en/podcast/" rel="noreferrer">podcast</a></li>
-        <li><a href="/actividades/" data-astro-prefetch rel="noreferrer">events</a></li>
-        <li><a href="/Academy/" rel="noreferrer">seminario</a></li>
-        <li><a href="/en/contact/" data-astro-prefetch rel="noreferrer">contact</a></li>
+        <li><a href="/actividades/" data-astro-prefetch rel="noreferrer">activities</a></li>
+        <li class="seminario-menu">
+          <button
+            class="seminario-toggle"
+            type="button"
+            aria-expanded="false">
+            <i class="ph-duotone ph-graduation-cap seminario-icon" aria-hidden="true"></i>
+            <span>seminar</span>
+            <span class="seminario-arrow">▼</span>
+          </button>
+
+          <div class="seminario-dropdown">
+            <div class="courses-header">
+              <span class="courses-icon">🎓</span>
+
+              <div>
+                <h2><strong>Our</strong> <span>courses</span></h2>
+                <p>Learn, grow, and reach your goals</p>
+              </div>
+            </div>
+
+            <div class="courses-grid">
+              <a href="/Academy/" class="course-card">
+                <div class="course-image">
+                  <img src="/src/assets/image/libertad1.webp" alt="Inglés">
+                </div>
+
+                <div class="course-text">
+                  <strong>English</strong>
+                  <p>Live English classes Protect your CDL</p>
+                </div>
+
+                <span class="course-arrow">→</span>
+              </a>
+
+              <a href="" class="course-card">
+                <div class="course-image">
+                  <img class="img-A" src="/src/assets/image/ley.webp" alt="ley">
+                  <img class="img-B" src="/src/assets/image/ley2.webp" alt="ley">
+                </div>
+
+                <div class="course-text">
+                  <strong>ABC Law</strong>
+                  <p>Masterclass exclusively for truck drivers</p>
+                </div>
+
+                <span class="course-arrow">→</span>
+              </a>
+
+              <a href="" class="course-card">
+                <div class="course-image">
+                  <img src="/src/assets/image/secretary.webp" alt="Dispatch">
+
+                </div>
+                <div class="course-text">
+                  <strong>Dispatch classes</strong>
+                  <p>Learn step by step how to run a company</p>
+                </div>
+                <span class="course-arrow">→</span>
+              </a>
+            </div>
+<!-- 
+            <a href="/Academy/" class="all-courses">
+              Ver todos los cursos
+              <span>→</span>
+            </a> -->
+          </div>
+        </li>
+        <li><a href="/contacto/" data-astro-prefetch rel="noreferrer">contact</a></li>
         <div class="content"> 
           <li><a id="language-toggle" href="/" data-astro-prefetch rel="noreferrer">es</a></li>
           <i class="ph ph-translate"></i>
@@ -31,6 +97,34 @@ import logo2 from '../assets/image/logoDesktop.webp';
     </div>
   </nav>
 </div>
+<script>
+  const seminarToggle = document.querySelector('.seminario-toggle');
+  const seminarMenu = document.querySelector('.seminario-menu');
+
+  seminarToggle?.addEventListener('click', (event) => {
+    event.stopPropagation();
+
+    const isOpen =
+      seminarToggle.getAttribute('aria-expanded') === 'true';
+
+    seminarToggle.setAttribute(
+      'aria-expanded',
+      String(!isOpen)
+    );
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!seminarMenu?.contains(event.target)) {
+      seminarToggle?.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      seminarToggle?.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>
 
 <style lang="scss">
   @use '../assets/sass/index' as *;
@@ -90,13 +184,6 @@ import logo2 from '../assets/image/logoDesktop.webp';
     font-family: $heading;
     text-transform: uppercase;
     color: $secondary;
-  }
-
-  li:hover {
-    text-decoration:underline;
-    text-decoration-color: $accent-b-light;
-    text-underline-offset: 13px;
-    text-decoration-thickness: 3px;
   }
 
   // start button style
@@ -173,7 +260,187 @@ import logo2 from '../assets/image/logoDesktop.webp';
     display: none;
   }
 
-  @media only screen and (min-width: 1024px) {
+  //menu desplegable seminario
+
+  .seminario-menu {
+    width: min(90%, 640px);
+    margin: 8px auto 0;
+    list-style: none;
+  }
+
+  .seminario-toggle {
+    width: 100%;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 22px;
+    background: transparent;
+    color: white;
+    font-family: $heading;
+    font-size: 2.1rem;
+    text-transform: none;
+    cursor: pointer;
+  }
+
+  .seminario-arrow {
+    font-size: 1.4rem;
+    transition: transform 0.25s ease;
+  }
+
+  .seminario-icon {
+    flex-shrink: 0;
+    font-size: 1.2em;
+    line-height: 1;
+  }
+
+  .seminario-toggle[aria-expanded="true"] + .seminario-dropdown {
+    display: grid;
+    gap: 8px;
+    animation: seminar-dropdown-in 350ms ease-out both;
+  }
+
+  .seminario-dropdown {
+    max-height: none;
+    display: none;
+    margin-top: 0px;
+    padding: 12px 10px 10px;
+    border: 2px solid #344154;
+    border-radius: 22px;
+    background: #0d1425;
+    overflow: visible;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .navlinks.expanded {
+    max-height: calc(100dvh - 170px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .navlinks.expanded {
+    padding-bottom: 80px;
+  }
+
+  .course-text p {
+    margin: 0;
+    font-size: 0.90rem;
+    color: rgb(189, 186, 186);
+  }
+
+  .seminario-toggle[aria-expanded="true"] + .seminario-dropdown {
+    display: grid;
+    gap: 8px;
+  }
+
+  .courses-header {
+    display: none;
+  }
+
+  .courses-grid {
+    display: grid;
+    gap: 8px;
+  }
+
+  .course-card {
+    min-height: 108px;
+    display: grid !important;
+    grid-template-columns: 105px minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px !important;
+    border: 1px solid #344154;
+    border-radius: 18px;
+    background: #252d3d;
+    color: white !important;
+    text-align: left !important;
+    text-transform: none !important;
+    text-decoration: none !important;
+  }
+
+  .course-image {
+    position: relative;
+    width: 105px;
+    height: 70px;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .course-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .course-symbol {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    transform: translateX(-50%);
+    border: 3px solid white;
+    border-radius: 10px;
+    background: #3d74b6;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+  }
+
+  .course-card strong {
+    display: block;
+    font-family: $heading;
+    font-size: 1.25rem;
+    text-transform: none;
+  }
+
+  .course-card > span:not(.course-arrow) {
+    display: block;
+    margin-top: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.15;
+    text-transform: none;
+  }
+
+  .course-arrow {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffcf00;
+    color: #111827;
+    font-size: 1.2rem;
+    font-weight: 900;
+  }
+
+  .all-courses {
+    min-height: 68px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 2px;
+    border-radius: 30px;
+    background: #ffcf00;
+    color: #111827 !important;
+    font-family: $heading;
+    font-size: 1.55rem !important;
+    font-weight: 900;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+  }
+
+  .img-B {
+    display: none;
+  }
+  //end
+  @media (min-width: 1024px) {
 
     .nav-container {
       background-color: $tertiary;
@@ -221,6 +488,247 @@ import logo2 from '../assets/image/logoDesktop.webp';
       display: block;
       width: 60px;
       margin-right: 70px;
+    }
+    // Estilos para el menú desplegable en escritorio
+    .seminario-menu {
+      width: auto;
+      position: relative;
+      margin: 0;
+    }
+
+    .seminario-toggle {
+      height: 75px;
+      min-width: 150px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: $secondary;
+      font-size: 1.7rem;
+    }
+
+    .seminario-toggle[aria-expanded="true"] + .seminario-dropdown {
+      display: flex;
+      flex-direction: column;
+      animation: seminar-dropdown-in 350ms ease-out both;
+    }
+
+    .seminario-arrow {
+      font-size: 0.75rem;
+    }
+
+    .seminario-dropdown {
+      position: fixed;
+      top: 75px;
+      left: 52%;
+      width: min(800px, 1720px);
+      height: 470px;
+      max-height: none;
+      display: none;
+      transform: translateX(-50%);
+      box-sizing: border-box;
+      padding: 22px 28px 18px;
+      overflow: visible;
+      border: 4px solid #ffb700;
+      border-radius: 18px;
+      background: rgba(20, 29, 54, 0.98);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+    }
+
+    .seminario-toggle[aria-expanded="true"] + .seminario-dropdown {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .courses-header {
+      height: 82px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .courses-icon {
+      width: 100px;
+      font-size: 3.5rem;
+      text-align: center;
+    }
+
+    .courses-header h2 {
+      margin: 0;
+      color: white;
+      font-family: $heading;
+      font-size: 2.2rem;
+    }
+
+    .courses-header h2 strong {
+      color: white;
+    }
+
+    .courses-header h2 span {
+      color: #ffb700;
+    }
+
+    .courses-header p {
+      margin: 7px 0 0;
+      color: #e2e7f2;
+      font-family: Arial, sans-serif;
+    }
+
+    .courses-grid {
+      height: 270px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .course-card {
+      position: relative;
+      width: 200px;
+      height: 270px;
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 0 24px !important;
+      overflow: hidden;
+      text-align: center;
+      border: 1px solid #3d4a63;
+      border-radius: 14px;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      border-color: #ffb700;
+    }
+
+    .img-A {
+      display: none;
+    }
+
+    .img-B {
+      display: block;
+    }
+
+    .course-image {
+      position: absolute;
+      inset: 0 0 0px;
+      width: auto;
+      height: auto;
+      border-radius: 0;
+    }
+
+    .course-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 15, 35, 0.05),
+        rgba(8, 18, 38, 2)
+      );
+    }
+
+    .course-image img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .course-symbol {
+      display: none;
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      z-index: 2;
+      width: 62px;
+      height: 62px;
+      border-radius: 15px;
+      font-size: 1.9rem;
+    }
+
+    .course-card strong {
+      position: static;
+      display: block;
+      margin: 0;
+      color: white;
+      font-size: 1.45rem;
+      text-align: center;
+    }
+
+    .course-card > span:not(.course-arrow) {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 13px;
+      z-index: 3;
+      min-height: 34px;
+      margin: 0;
+      color: #dbe3f2;
+      font-size: 0.92rem;
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .all-courses {
+      width: 430px;
+      height: 52px;
+      min-height: 52px;
+      margin: 18px auto 0;
+    }
+
+    .course-text {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content:center;
+      margin: 0;
+      text-align: center;
+    }
+
+    .course-card strong {
+      position: static;
+      display: block;
+      margin: 0;
+      text-align: center;
+    }
+
+    .course-text p {
+      display: block;
+      visibility: visible;
+      opacity: 1;
+      margin: 6px 0 0;
+      color: #dbe3f2;
+      font-family: Arial, sans-serif;
+      font-size: 0.80rem;
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .course-arrow {
+      position: relative;
+      z-index: 6;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      margin: 10px auto;
+      transform: none;
+      border-radius: 50%;
+      background: #ffcf00;
+      color: #111827;
+      text-align: center;
+    }
+  }
+  @keyframes seminar-dropdown-in {
+    from {
+      opacity: 0;
+      translate: 0 -12px;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
     }
   }
 </style>
