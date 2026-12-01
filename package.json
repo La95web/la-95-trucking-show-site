@@ -25,6 +25,8 @@
     "socket.io-client": "^4.8.3"
   },
   "devDependencies": {
-    "sass": "^1.80.6"
+    "@astrojs/check": "^0.9.12",
+    "sass": "^1.80.6",
+    "typescript": "^5.9.3"
   }
 }
