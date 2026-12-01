@@ -1,0 +1,113 @@
+---
+const { navTips1, navTips2, navTips3, navTips4, navTips5, link1, link2, link3, link4, link5 } = Astro.props;
+---
+<div class="section">
+  <nav>
+    <ul>
+      <li><a href={link1}>{navTips1}</a></li>
+      <li><a href={link2}>{navTips2}</a></li>
+      <li><a href={link3}>{navTips3}</a></li>
+      <li><a href={link4}>{navTips4}</a></li>
+      <li><a href={link5}>{navTips5}</a></li>
+    </ul>
+  </nav>
+</div>
+
+<style lang="scss">
+  @use '../assets/sass/index' as *;
+  
+  nav ul{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    background-color: $primary;
+  }
+
+   ul{
+    font-family: $text;
+    font-size: 1rem;
+    line-height: 2.5;
+    font-weight: $regular;
+    color: white;
+    padding: 0;
+  }
+
+  i{
+    color: $accent-b-dark;
+    margin: 10px;
+  }
+
+  li {
+    margin: 10px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: $text;
+      font-size: 16px;
+      line-height: 1.5;
+      color: white;
+
+      i {
+        font-size: 20px;
+        color: #FFCC4D;
+        flex-shrink: 0;
+        margin-top: 4px;
+      }
+
+      span {
+        display: block;
+        flex: 1;
+      }
+    }
+  }
+
+  a{
+    font-size: 1rem;
+    color: $secondary;
+  }
+
+  @media (min-width: 1024px) {
+  .section {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+      
+      h2 {
+        font-size: 3rem;
+      }
+      p {
+        font-size: 1.25rem;
+      }
+    }
+    
+    ul {
+      gap: 50px;
+      margin: 0;
+    }
+    
+    a{
+      font-size: 2.5rem;
+      color: white;
+    }
+    
+    nav {
+      margin: 0 15%;
+    }
+  }
+</style>  
