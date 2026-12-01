@@ -1,36 +1,44 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const menuOpen = document.getElementsByClassName('menuOpen')[0];
-  const navlinks = document.getElementsByClassName('navlinks')[0];
+  const menuOpen = document.querySelector('.menuOpen');
+  const navlinks = document.querySelector('.navlinks');
   const closeMenu = document.getElementById('close-menu');
-  const blurBg = document.getElementsByClassName('blur-background')[0];
+  const blurBg = document.querySelector('.blur-background');
 
-  // Abrir menú
-  menuOpen.addEventListener('click', () => {
-      navlinks.classList.add('expanded');
-      closeMenu.classList.add('show');
-      blurBg.classList.add('active');
+  const lockPageScroll = () => {
+    document.body.style.overflow = 'hidden';
+  };
+
+  const unlockPageScroll = () => {
+    document.body.style.overflow = '';
+  };
+
+  menuOpen?.addEventListener('click', () => {
+    navlinks?.classList.add('expanded');
+    closeMenu?.classList.add('show');
+    blurBg?.classList.add('active');
+    lockPageScroll();
   });
 
-  // Cerrar menú con botón
-  closeMenu.addEventListener('click', () => {
-      navlinks.classList.remove('expanded');
-      closeMenu.classList.remove('show');
-      blurBg.classList.remove('active');
+  closeMenu?.addEventListener('click', () => {
+    navlinks?.classList.remove('expanded');
+    closeMenu.classList.remove('show');
+    blurBg?.classList.remove('active');
+    unlockPageScroll();
   });
 
-  // Cerrar menú al hacer click en cualquier enlace
   document.querySelectorAll('.navlinks a').forEach(link => {
-      link.addEventListener('click', () => {
-      navlinks.classList.remove('expanded');
-      closeMenu.classList.remove('show');
-      blurBg.classList.remove('active');
-      });
+    link.addEventListener('click', () => {
+      navlinks?.classList.remove('expanded');
+      closeMenu?.classList.remove('show');
+      blurBg?.classList.remove('active');
+      unlockPageScroll();
+    });
   });
 
-  // Cerrar menú al presionar atrás en el navegador
   window.addEventListener('popstate', () => {
-      navlinks.classList.remove('expanded');
-      closeMenu.classList.remove('show');
-      blurBg.classList.remove('active');
+    navlinks?.classList.remove('expanded');
+    closeMenu?.classList.remove('show');
+    blurBg?.classList.remove('active');
+    unlockPageScroll();
   });
 });
