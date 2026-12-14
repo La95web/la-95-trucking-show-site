@@ -13,6 +13,7 @@ const OwnerForm = ({ owner = null, onCancel = null }) => {
     experience: owner.experience,
     qualities: owner.qualities,
     language: owner.language,
+    phone: owner.phone ?? '',
   } : {
     uploaded_at: '',
     company: '',
@@ -22,6 +23,7 @@ const OwnerForm = ({ owner = null, onCancel = null }) => {
     experience: '',
     qualities: '',
     language: 'spanish',
+    phone: '',
   });
 
   const handleDataChange = (event) =>
@@ -41,6 +43,7 @@ const OwnerForm = ({ owner = null, onCancel = null }) => {
     formData.append('owner[experience]', formState.experience);
     formData.append('owner[qualities]', formState.qualities);
     formData.append('owner[uploaded_at]', formState.uploaded_at);
+    formData.append('owner[phone]', formState.phone);
     if (formState.main_image) formData.append('owner[main_image]', formState.main_image);
     if (formState.thumbnail) formData.append('owner[thumbnail]', formState.thumbnail);
 
@@ -70,6 +73,19 @@ const OwnerForm = ({ owner = null, onCancel = null }) => {
       <label>
         Location:<br />
         <input type="text" name="location" value={formState.location} onChange={handleDataChange} /><br />
+      </label>
+
+      <label>
+        Teléfono de contacto (incluye código de país):<br />
+        <input
+          type="tel"
+          name="phone"
+          value={formState.phone}
+          onChange={handleDataChange}
+          placeholder="+19701234567"
+          required
+        />
+        <br />
       </label>
 
       <label>
